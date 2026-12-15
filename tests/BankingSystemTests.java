@@ -19,6 +19,7 @@ public final class BankingSystemTests {
         testDepositAndRejectInvalidAmounts();
         testWithdrawalMinimumBalance();
         testTransferAndHistory();
+        testRejectedTransferIsAtomic();
         testTransferRejectsSameAccount();
         testTransferLimitsAndDashboardMetrics();
         testCloseAccountRecordsClosure();
@@ -46,6 +47,29 @@ public final class BankingSystemTests {
         expect(MaxBalance.class, () -> bank.withdraw(a.getAccountNumber(), 1000));
         expect(InvalidAmount.class, () -> bank.withdraw(a.getAccountNumber(), -1));
     }
+    private static void testRejectedTransferIsAtomic() throws Exception {
+        Bank bank = new Bank();
+        SavingsAccount from = new SavingsAccount("Sender", 5000, 2000);
+        SavingsAccount to = new SavingsAccount("Recipient", 3000, 2000);
+        bank.addAccount(from);
+        bank.addAccount(to);
+        String source = from.getAccountNumber();
+        String destination = to.getAccountNumber();
+        int history = bank.getTransactions().size();
+        for (double amount : new double[] {0, -1, Double.NaN, Double.POSITIVE_INFINITY,
+                Double.NEGATIVE_INFINITY, Bank.MAX_SINGLE_TRANSFER + 1}) {
+            expect(InvalidAmount.class, () -> bank.transfer(source, destination, amount));
+            check(from.getbalance() == 5000 && to.getbalance() == 3000,
+                "invalid transfer preserves balances: " + amount);
+            check(bank.getTransactions().size() == history, "invalid transfer preserves ledger");
+        }
+        expect(AccNotFound.class, () -> bank.transfer(source, "missing", 100));
+        check(from.getbalance() == 5000, "missing recipient does not debit sender");
+        check(bank.getTransactions().size() == history, "missing recipient preserves ledger");
+        check(bank.getDailyOutgoingTransferTotal(source, java.time.LocalDate.now()) == 0,
+            "failed transfers do not consume daily allowance");
+    }
+
     private static void testTransferAndHistory() throws Exception {
         Bank bank = new Bank(); SavingsAccount from = new SavingsAccount("From User", 5000, 2000);
         CurrentAccount to = new CurrentAccount("To User", 5000, "LIC-123"); bank.addAccount(from); bank.addAccount(to);

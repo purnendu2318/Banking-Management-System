@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 240" width="1040" height="240">
+<rect width="1040" height="240" rx="22" fill="#102131"/>
+<g stroke="#ffb474" fill="none"><circle cx="818" cy="120" r="185" opacity=".2"/><circle cx="818" cy="120" r="156" opacity=".25"/><path d="M710 106h44v-36l54 52-54 52v-36h-44M940 135h-44v36l-54-52 54-52v36h44" stroke-width="6" stroke-linejoin="round"/></g>
+<g font-family="system-ui,sans-serif"><text x="51" y="113" fill="#fff7e6" font-weight="700" font-size="74">Banking</text><text x="55" y="176" font-size="27" fill="#ffb474">Java Swing  /  Local persistence</text></g></svg>

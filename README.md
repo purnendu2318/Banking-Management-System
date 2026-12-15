@@ -1,5 +1,7 @@
 # Banking Management System
 
+![Banking · Java Swing  /  Local persistence](docs/cover.svg)
+
 [![Java CI](https://github.com/purnendu2318/Banking-Management-System/actions/workflows/java-ci.yml/badge.svg)](https://github.com/purnendu2318/Banking-Management-System/actions/workflows/java-ci.yml)
 
 A Java Swing desktop application that demonstrates common banking workflows, object-oriented account models, transaction records, local file persistence, CSV statements, and a lightweight regression test suite.
@@ -114,6 +116,8 @@ The application creates a local file named `data` in the working directory when 
 - Run the application from the same working directory when you want it to reopen the same data file.
 
 ## Run the tests
+
+The rejected-transfer checks cover non-finite values, non-positive amounts, transfer limits and a missing recipient. They check both balances, the ledger and the daily allowance.
 
 The test harness has no third-party dependency.
 
